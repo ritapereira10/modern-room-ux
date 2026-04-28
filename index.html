@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TryHackMe Modern Room Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="room-shell">
+      <section class="learning-panel" aria-label="Learning mission">
+        <header class="room-header">
+          <div class="room-identity">
+            <img src="assets/Room 1.png" alt="" />
+            <div>
+              <p class="eyebrow">Room</p>
+              <h1>Intro to Offensive Security</h1>
+            </div>
+          </div>
+          <div class="progress-summary">
+            <span id="step-count">0/6 tasks</span>
+            <span class="xp-chip" id="xp-chip">+60 XP</span>
+          </div>
+        </header>
+
+        <section class="task-progress" aria-label="Room tasks">
+          <nav class="mission-map" id="mission-map" aria-label="Room tasks"></nav>
+        </section>
+
+        <article class="coach-card" id="coach-card">
+          <div class="card-topline">
+            <span class="step-type" id="step-type">Briefing</span>
+          </div>
+          <h2 id="step-title">You are the investigator</h2>
+          <p id="step-copy">
+            A transfer has vanished from FakeBank. Your job is to inspect the site,
+            find the hidden admin area, and reverse the transaction.
+          </p>
+
+          <div class="action-box" id="action-box"></div>
+
+          <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+          <div class="coach-actions">
+            <button class="secondary" id="hint-button" type="button">Hint</button>
+            <button class="primary" id="primary-button" type="button">Start mission</button>
+          </div>
+        </article>
+
+        <aside class="recap-panel" aria-label="Tips and glossary">
+          <div class="learn-more-heading">
+            <img class="learn-icon" src="assets/Book.png?v=2" alt="" />
+            <h3>Learn more</h3>
+          </div>
+          <div id="skill-stack" class="learn-more-list"></div>
+        </aside>
+
+        <div class="modal-backdrop" id="glossary-modal" hidden>
+          <div class="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+            <button class="modal-close" id="modal-close" type="button" aria-label="Close">Close</button>
+            <p class="eyebrow" id="glossary-kicker">Glossary</p>
+            <h2 id="glossary-title"></h2>
+            <p id="glossary-copy"></p>
+            <a id="glossary-source" href="#" target="_blank" rel="noreferrer"></a>
+          </div>
+        </div>
+
+        <div class="modal-backdrop celebration-backdrop" id="room-complete-modal" hidden>
+          <div class="room-complete-modal" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+            <p class="eyebrow">Room complete</p>
+            <h2 id="complete-title">Offensive Security Intro complete!</h2>
+            <div class="xp-countup"><span id="xp-count">0</span> XP earned</div>
+            <p>You found the exposed admin route, restored the transfer, and closed the case.</p>
+            <button class="primary" id="continue-learning" type="button">Continue to Defensive Security</button>
+            <button class="secondary subtle-close" id="review-room" type="button">Review this room</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Cyber workspace">
+        <div class="workspace-topbar">
+          <div>
+            <p class="eyebrow">Your lab machine</p>
+          </div>
+          <div class="workspace-status">
+            <span class="status-dot is-off" id="status-dot"></span>
+            <span id="status-label">Offline</span>
+          </div>
+        </div>
+
+        <div class="desktop-scene">
+          <div class="power-screen" id="power-screen" aria-label="Powered off lab machine">
+            <div class="laptop-frame">
+            <div class="laptop-screen">
+              <span class="power-icon"></span>
+              <strong>Lab machine is off</strong>
+              <p>Power it on to begin the investigation.</p>
+            </div>
+          </div>
+          </div>
+
+          <section class="browser-window window is-hidden" id="browser-window" aria-label="FakeBank browser">
+            <div class="window-bar">
+              <div class="traffic-lights"><span></span><span></span><span></span></div>
+              <input
+                class="address-bar"
+                id="address-bar"
+                value="https://fakebank.thm"
+                aria-label="Browser address"
+                readonly
+              />
+            </div>
+            <div class="fakebank" id="fakebank-view">
+              <header>
+                <strong>FakeBank</strong>
+                <span>Personal banking</span>
+              </header>
+              <div class="balance-card">
+                <p>Available balance</p>
+                <strong id="bank-balance">-$1,232.22</strong>
+              </div>
+              <div class="transactions">
+                <h3>Recent activity</h3>
+                <button class="transaction" type="button">
+                  <span>RentFood</span>
+                  <strong>-$711.14</strong>
+                </button>
+                <button class="transaction suspicious" type="button">
+                  <span>Unknown transfer</span>
+                  <strong>-$2,000.00</strong>
+                </button>
+                <button class="transaction" type="button">
+                  <span>Appin Electric</span>
+                  <strong>-$104.17</strong>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="terminal-window window is-hidden" id="terminal-window" aria-label="Command terminal">
+            <div class="window-bar">
+              <div class="traffic-lights"><span></span><span></span><span></span></div>
+              <div class="window-title">terminal</div>
+            </div>
+            <div class="terminal-body" id="terminal-body">
+              <p>TryHackMe shell ready.</p>
+              <p class="muted">Commands will appear here when a task needs the terminal.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  </body>
+</html>
